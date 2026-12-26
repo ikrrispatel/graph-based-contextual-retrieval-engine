@@ -1,0 +1,35 @@
+{
+  "stats": {
+    "documents": 5183,
+    "passages": 13237,
+    "entities": 25755,
+    "nodes": 44175,
+    "edges": 107254,
+    "components": 6,
+    "isolated": 0,
+    "without_mentions": 143,
+    "merged_mentions": 60208,
+    "degree_p50_p95_max": [
+      2.0,
+      14.0,
+      2416.0
+    ]
+  },
+  "encoder_seconds": 0.21656262499163859,
+  "build_seconds": 74.73623662500177,
+  "docs_s": 69.35056184333094,
+  "passages_s": 177.11622363885235,
+  "graph_passages_s": 29774.514923775874,
+  "storage_bytes": 37957632,
+  "cold_ms": 987.5113330053864,
+  "qps": {
+    "1": 140.2281982810178,
+    "2": 188.3731091245804,
+    "4": 194.24645195770216
+  },
+  "rebuild100_ms": 1540.2577499917243,
+  "replace_ms": 11.59370900131762,
+  "replace_refresh_ms": 25.277084001572803,
+  "peak_rss_bytes": 1459814400,
+  "over_limit": 80
+}

@@ -1,3 +1,4 @@
+import numpy as np
 from math import log2
 from random import Random
 from .graph import Graph
@@ -65,18 +66,27 @@ def pagerank(
     total = sum(seeds.values())
     if total <= 0 or any(s < 0 or i not in adj for i, s in seeds.items()):
         raise ValueError("invalid seeds")
-    p = {i: seeds.get(i, 0) / total for i in adj}
-    weights = {i: sum(edges.values()) for i, edges in adj.items()}
+    if len(adj) > 120:
+        raise ValueError("diffusion limit")
+    index = {i: n for n, i in enumerate(adj)}
+    p = np.array([seeds.get(i, 0) / total for i in adj])
+    # Column-stochastic kernel on the bounded induced graph only.
+    kernel = np.zeros((len(adj), len(adj)))
+    for i, edges in adj.items():
+        if not edges:
+            kernel[:, index[i]] = p
+            continue
+        weight = sum(edges.values())
+        for j, w in edges.items():
+            if w <= 0 or j not in index:
+                raise ValueError("bad edge")
+            kernel[index[j], index[i]] = w / weight
+    kernel *= 0.85
+    restart = 0.15 * p
     x = p
     for _ in range(steps):
-        restart = 0.15 + 0.85 * sum(x[i] for i, w in weights.items() if not w)
-        y = {i: v * restart for i, v in p.items()}
-        for i, edges in adj.items():
-            if edges:
-                z = 0.85 * x[i] / weights[i]
-                for j, w in edges.items():
-                    y[j] += z * w
-        if sum(abs(x[i] - y[i]) for i in y) < tol:
-            return y
+        y = restart + kernel @ x
+        if np.abs(x - y).sum() < tol:
+            return dict(zip(index, y.tolist(), strict=True))
         x = y
     raise RuntimeError("PageRank failed to converge")

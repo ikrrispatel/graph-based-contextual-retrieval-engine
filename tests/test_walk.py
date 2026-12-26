@@ -40,3 +40,26 @@ def test_bounds():
             nx.DiGraph({k: list(v) for k, v in adj.items()}), 0, cutoff=2
         )
     )
+
+
+@pytest.mark.parametrize("seed", range(5))
+def test_randomized_kernel(seed):
+    import random
+
+    rng = random.Random(seed)
+    g = nx.gnp_random_graph(22, 0.12, directed=True, seed=seed)
+    for i, j in g.edges:
+        g[i][j]["weight"] = rng.uniform(0.1, 2)
+    a = {i: {j: g[i][j]["weight"] for j in g[i]} for i in g}
+    seeds = {0: 1, 1: 2, 2: 3}
+    expected = nx.pagerank(g, personalization=seeds, tol=1e-12, max_iter=400)
+    assert pagerank(a, seeds) == pytest.approx(expected, abs=1e-8)
+
+
+def test_diffusion_limits():
+    with pytest.raises(ValueError):
+        pagerank({i: {} for i in range(121)}, {0: 1})
+    with pytest.raises(ValueError):
+        pagerank({0: {0: -1}}, {0: 1})
+    with pytest.raises(ValueError):
+        pagerank({0: {}}, {0: -1})

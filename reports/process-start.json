@@ -1,0 +1,55 @@
+{
+  "command": ".venv/bin/python -m passageway --db data/hotpot.sqlite search \"Where is Paris?\" --method combined --budget 1024",
+  "measurements": [
+    {
+      "time_wall_clock": {
+        "value": 0.477117375,
+        "unit": "second"
+      },
+      "memory_peak_resident": {
+        "value": 407306240.0,
+        "unit": "byte"
+      }
+    },
+    {
+      "time_wall_clock": {
+        "value": 0.46860887500000004,
+        "unit": "second"
+      },
+      "memory_peak_resident": {
+        "value": 408207360.0,
+        "unit": "byte"
+      }
+    },
+    {
+      "time_wall_clock": {
+        "value": 0.475144834,
+        "unit": "second"
+      },
+      "memory_peak_resident": {
+        "value": 407273472.0,
+        "unit": "byte"
+      }
+    },
+    {
+      "time_wall_clock": {
+        "value": 0.4645765,
+        "unit": "second"
+      },
+      "memory_peak_resident": {
+        "value": 408043520.0,
+        "unit": "byte"
+      }
+    },
+    {
+      "time_wall_clock": {
+        "value": 0.47319158400000005,
+        "unit": "second"
+      },
+      "memory_peak_resident": {
+        "value": 407814144.0,
+        "unit": "byte"
+      }
+    }
+  ]
+}

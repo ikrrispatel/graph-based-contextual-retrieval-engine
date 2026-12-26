@@ -107,3 +107,7 @@ M11 evaluation fixtures passed on main. M25 resolved snapshot and relation ambig
 - M26 -> in_progress; evidence=none; commit=pending
 - M26 -> implemented; evidence=none; commit=pending
 - M26 -> validated; evidence=python -m pytest -q tests/test_integrity.py tests/test_store.py passed; commit=pending
+- M26 -> committed; evidence=none; commit=10ce46e69e8ef59541b8c33cf4a0c561516599c7
+- M26 -> verified; evidence=python -m pytest -q tests/test_integrity.py tests/test_store.py passed and staged diff checked; commit=10ce46e69e8ef59541b8c33cf4a0c561516599c7
+- M15 -> implemented; evidence=none; commit=pending
+- M15 -> validated; evidence=python -m pytest -q tests/test_walk.py tests/test_capacity.py tests/test_profile.py passed; commit=pending
