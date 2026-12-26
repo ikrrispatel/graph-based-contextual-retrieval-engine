@@ -24,6 +24,7 @@ MODES = (
 
 
 class Result(NamedTuple):
+    snapshot: Snapshot
     scores: dict[int, float]
     channels: dict[str, dict[int, float]]
     paths: dict[int, list[tuple[int, str, int]]]
@@ -101,10 +102,12 @@ def rank(
         if len(channels) == 1
         else top(fuse(channels.values(), mode == "weighted"), k)
     )
-    return Result(scores, channels, paths)
+    return Result(x, scores, channels, paths)
 
 
 def unique(x, result):
+    if result.snapshot is not x:
+        raise ValueError("wrong snapshot")
     seen = set()
     for i in result.scores:
         key = x.ps[i].key

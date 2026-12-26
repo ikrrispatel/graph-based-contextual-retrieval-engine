@@ -21,3 +21,16 @@ def test_pack(tmp_path):
         x.docs["c"] = Document("c", "dog")
         with pytest.raises(ValueError):
             package(x, r, Fake(), 3)
+
+
+def test_snapshot_identity(tmp_path):
+    with Store(tmp_path / "test") as s:
+        s.update(
+            [Document("a", "query Citation"), Document("b", "Citation elsewhere")],
+            Fake(),
+        )
+        x = s.load()
+        r = rank(x, "query", "lexgraph")
+        with pytest.raises(ValueError):
+            choose(s.load(), r, 32)
+        assert r.paths[1][0][1] == "entity:citation"

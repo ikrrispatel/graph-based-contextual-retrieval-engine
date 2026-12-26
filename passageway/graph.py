@@ -88,10 +88,8 @@ class Graph:
             nodes=len(deg),
             edges=edges,
             components=len({root(i) for i in range(n)}),
-            isolated=sum(
-                not names and not self.links.get(i)
-                for i, names in enumerate(self.names)
-            ),
+            isolated=deg.count(0),
+            without_mentions=sum(not a for a in self.names),
             merged_mentions=sum(map(len, self.names)) - len(self.entities),
             degree_p50_p95_max=np.percentile(deg, [50, 95, 100]).tolist() if n else [],
         )

@@ -4,6 +4,8 @@ from .search import Result
 
 
 def choose(x: Snapshot, r: Result, budget: int, policy="mmr") -> list[int]:
+    if r.snapshot is not x:
+        raise ValueError("wrong snapshot")
     if policy not in ("mmr", "rank", "raw") or not 0 <= budget <= 100000:
         raise ValueError("budget or policy")
     ids = list(r.scores)

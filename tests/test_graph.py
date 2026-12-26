@@ -20,4 +20,4 @@ def test_types():
     assert g.links[0][2][0] == "structure"
     assert g.entities["paris"] == [0, 1]
     assert g.stats()["components"] == 1
-    assert Graph([Passage("x", 0, 1, "a")]).stats()["isolated"] == 1
+    assert Graph([Passage("x", 0, 1, "a")]).stats()["isolated"] == 0

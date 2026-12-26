@@ -29,7 +29,10 @@ def test_bounds():
     )
     adj = project(graph)
     a, paths = expand(adj, {0: 1}, 2)
-    assert set(a) == {0, 1, 2} and paths[2] == [(0, "paris", 1), (1, "rome", 2)]
+    assert set(a) == {0, 1, 2} and paths[2] == [
+        (0, "entity:paris", 1),
+        (1, "entity:rome", 2),
+    ]
     assert 2 not in expand(adj, {0: 1}, 1)[0]
     assert not any(project(graph, degree=1).values())
     assert set(a) == set(

@@ -20,7 +20,7 @@ def project(g: Graph, degree=48, fan=16, weighted=True, noise=0.0, drop=0.0) -> 
                 continue
             for j in group:
                 if i != j and w > edges.get(j, ("", 0))[1]:
-                    edges[j] = (label, w)
+                    edges[j] = ("entity:" + label, w)
         if noise and rng.random() < noise:
             j = rng.randrange(len(g.names))
             if j != i:
