@@ -15,8 +15,8 @@ project's actual scope; do not create work to fill a contribution target.
 | M05 | Dense encoding | yes | M04 | actual model, cosine and reference output | python -m pytest -q tests/test_dense.py passed and staged diff checked | `9230faa2576109d6489c9312393a07d56de1375a` | verified |  |
 | M09 | Entity graph | yes | M05 | alias and typed edges with provenance checks | python -m pytest -q tests/test_graph.py passed and staged diff checked | `b91f84894757f64b75aa42b95849e75a5baafbc3` | verified |  |
 | M13 | Traversal and diffusion | yes | M09 | NetworkX parity, cycles, dangling nodes and bounds | python -m pytest -q tests/test_walk.py passed and staged diff checked | `a1d8b70004b840b74648ba73524dfcd6b656a8f8` | verified |  |
-| M06 | Transactional storage | yes | M13 | SQLite restart, insertion, replacement and deletion | python -m pytest -q tests/test_store.py passed |  | validated |  |
-| M14 | Snapshot recovery | yes | M06 | rollback, consistency and concurrent reader tests | rollback, consistency and concurrent reader tests |  | planned |  |
+| M06 | Transactional storage | yes | M13 | SQLite restart, insertion, replacement and deletion | python -m pytest -q tests/test_store.py passed and staged diff checked | `1b45f599caeda593c0488c1edcaea10b61e37b97` | verified |  |
+| M14 | Snapshot recovery | yes | M06 | rollback, consistency and concurrent reader tests | python -m pytest -q tests/test_integrity.py passed |  | validated |  |
 | M23 | Hybrid search | yes | M14 | rank fusion, iterative baselines and bridge evidence | rank fusion, iterative baselines and bridge evidence |  | planned |  |
 | M24 | Context and attribution | yes | M23 | token cap, MMR, offset and duplicate checks | token cap, MMR, offset and duplicate checks |  | planned |  |
 | M12 | CLI integration | yes | M24 | file import to ranked evidence and mutation | file import to ranked evidence and mutation |  | planned |  |
