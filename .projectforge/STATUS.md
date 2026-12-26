@@ -97,3 +97,9 @@ Project 015 selected, candidate → in_progress following validated selector, no
 - M25 -> verified; evidence=python -m pytest -q tests/test_context.py tests/test_walk.py tests/test_graph.py passed and staged diff checked; commit=23902d9db73181ad2aec4eb9a174ae7ecb7dc35a
 - M11 -> implemented; evidence=none; commit=pending
 - M11 -> validated; evidence=python -m pytest -q tests/test_metrics.py passed; commit=pending
+- M11 -> committed; evidence=none; commit=c16aec227425a23b5d8943c38e47da1e1f4655f8
+- M11 -> verified; evidence=python -m pytest -q tests/test_metrics.py passed and staged diff checked; commit=c16aec227425a23b5d8943c38e47da1e1f4655f8
+- M15 -> in_progress; evidence=none; commit=pending
+
+## Midpoint
+M11 evaluation fixtures passed on main. M25 resolved snapshot and relation ambiguity from early read-only review. Next M15 profile and address additional storage validation and concurrency findings before measured comparisons. Pending local gates and mandatory human publication review. No remote.
