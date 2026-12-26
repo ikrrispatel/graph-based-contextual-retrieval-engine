@@ -116,3 +116,5 @@ M11 evaluation fixtures passed on main. M25 resolved snapshot and relation ambig
 - M16 -> in_progress; evidence=none; commit=pending
 
 M15 complete. M26 corrected transactional read and deletion regressions. M16 starts now, using separate real benchmark trials with the frozen settings. Clean stable checkpoint before held-out scoring, following a rejected earlier sync due to concurrent HEAD advancement.
+- M16 -> implemented; evidence=none; commit=pending
+- M16 -> validated; evidence=python -m pytest -q tests/test_study.py tests/test_metrics.py tests/test_diagnose.py && python -m mypy --check-untyped-defs passageway passed; commit=pending
