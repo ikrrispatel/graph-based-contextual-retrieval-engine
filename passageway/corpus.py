@@ -33,7 +33,7 @@ def load(name):
     if name == "hotpot":
         import pyarrow.parquet as pq
 
-        docs = {}
+        docs: dict[str, str] = {}
         data = (
             pq.read_table(io.BytesIO(verified("hotpot.parquet")))
             .slice(0, 250)

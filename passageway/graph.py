@@ -71,8 +71,8 @@ class Graph:
         for group in groups:
             for i in group[1:]:
                 join(group[0], i)
-        for i, edges in self.links.items():
-            for j in edges:
+        for i, links in self.links.items():
+            for j in links:
                 join(i, j)
         edges = sum(map(len, groups))
         for i, adj in self.links.items():

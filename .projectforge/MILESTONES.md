@@ -18,8 +18,8 @@ project's actual scope; do not create work to fill a contribution target.
 | M06 | Transactional storage | yes | M13 | SQLite restart, insertion, replacement and deletion | python -m pytest -q tests/test_store.py passed and staged diff checked | `1b45f599caeda593c0488c1edcaea10b61e37b97` | verified |  |
 | M14 | Snapshot recovery | yes | M06 | rollback, consistency and concurrent reader tests | python -m pytest -q tests/test_integrity.py passed and staged diff checked | `5cc066706958c02becfc8f34cffbb36fd847a6e9` | verified |  |
 | M23 | Hybrid search | yes | M14 | rank fusion, iterative baselines and bridge evidence | python -m pytest -q tests/test_search.py passed and staged diff checked | `a7ca5a1447f29accef09aa39edec6e59951c3ea9` | verified |  |
-| M24 | Context and attribution | yes | M23 | token cap, MMR, offset and duplicate checks | python -m pytest -q tests/test_context.py passed |  | validated |  |
-| M12 | CLI integration | yes | M24 | file import to ranked evidence and mutation | file import to ranked evidence and mutation |  | planned |  |
+| M24 | Context and attribution | yes | M23 | token cap, MMR, offset and duplicate checks | python -m pytest -q tests/test_context.py passed and staged diff checked | `d665c14ca4e0259840ae6680e9b93b7f3bac88b2` | verified |  |
+| M12 | CLI integration | yes | M24 | file import to ranked evidence and mutation | python -m pytest -q tests/test_cli.py && python -m pytest -q passed |  | validated |  |
 | M11 | Evaluation contracts | yes | M12 | metric fixtures, paired bootstrap, label isolation | metric fixtures, paired bootstrap, label isolation |  | planned |  |
 | M15 | Profiling and capacity | yes | M11 | cold and resident timing, throughput, resource and mutation observations | cold and resident timing, throughput, resource and mutation observations |  | planned |  |
 | M16 | Matched experiments | yes | M15 | real benchmark, context, ablations and independent labels | real benchmark, context, ablations and independent labels |  | planned |  |
