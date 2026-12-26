@@ -103,3 +103,7 @@ Project 015 selected, candidate → in_progress following validated selector, no
 
 ## Midpoint
 M11 evaluation fixtures passed on main. M25 resolved snapshot and relation ambiguity from early read-only review. Next M15 profile and address additional storage validation and concurrency findings before measured comparisons. Pending local gates and mandatory human publication review. No remote.
+- M26 -> planned; evidence=none; commit=pending
+- M26 -> in_progress; evidence=none; commit=pending
+- M26 -> implemented; evidence=none; commit=pending
+- M26 -> validated; evidence=python -m pytest -q tests/test_integrity.py tests/test_store.py passed; commit=pending

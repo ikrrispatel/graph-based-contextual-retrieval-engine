@@ -11,6 +11,8 @@ def test_rollback_and_views(tmp_path):
 
         class Failure(Fake):
             def embed(self, ts):
+                with Store(path) as fresh:
+                    assert fresh.load().version == 1
                 assert b.load().ps[0].text == "Paris"
                 raise InterruptedError()
 
@@ -42,5 +44,26 @@ def test_reopen(tmp_path):
         assert check(s, Fake()).ps
         with s.db:
             s.db.execute("update parts set v=x'00'")
+        with pytest.raises(ValueError):
+            s.load()
+
+
+def test_delete_iterator(tmp_path):
+    with Store(tmp_path / "db") as s:
+        s.update([Document("x", "Paris")], Fake())
+        s.update([], None, iter(["x"]))
+        assert not s.load().ps
+        with pytest.raises(ValueError):
+            s.update([], None, "x")
+
+
+@pytest.mark.parametrize(
+    "query", ["update parts set b=999", "update parts set signals='[[],[\"fake\"]]'"]
+)
+def test_bad_parts(tmp_path, query):
+    with Store(tmp_path / "db") as s:
+        s.update([Document("x", "text")], Fake())
+        with s.db:
+            s.db.execute(query)
         with pytest.raises(ValueError):
             s.load()

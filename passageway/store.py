@@ -1,7 +1,7 @@
 """One writer per transaction. Readers materialize independent immutable-by-convention views."""
 
 import sqlite3, json, hashlib
-from contextlib import closing
+from contextlib import AbstractContextManager
 import numpy as np
 from .documents import Document, windows, Passage
 from .lexical import BM25
@@ -20,10 +20,9 @@ class Snapshot:
         self.adj = project(self.graph)
 
 
-class Store(closing):
+class Store(AbstractContextManager):
     def __init__(self, path, size=120, overlap=16):
         db = sqlite3.connect(path, timeout=15)
-        super().__init__(self)
         self.db = db
         self.size, self.overlap = size, overlap
         db.executescript("""
@@ -36,7 +35,8 @@ class Store(closing):
   """)
         fmt = (size, overlap, "minilm-1110a243/v1")
         with db:
-            db.execute("INSERT OR IGNORE INTO options VALUES(1,0,?,?,?)", fmt)
+            if db.execute("SELECT 1 FROM options WHERE id=1").fetchone() is None:
+                db.execute("INSERT OR IGNORE INTO options VALUES(1,0,?,?,?)", fmt)
             if (
                 db.execute(
                     "SELECT size,overlap,format FROM options WHERE id=1"
@@ -45,10 +45,16 @@ class Store(closing):
             ):
                 raise ValueError("index settings mismatch")
 
+    def __exit__(self, *exc):
+        self.close()
+
     def close(self):
         self.db.close()
 
     def update(self, docs: list[Document], encoder, delete=()):
+        if isinstance(delete, (str, bytes)):
+            raise ValueError("expect collection")
+        delete = tuple(delete)
         keys = {d.key for d in docs}
         if len(keys) != len(docs) or keys.intersection(delete):
             raise ValueError("ambiguous update")
@@ -109,9 +115,13 @@ class Store(closing):
             for k, a, b, c, e, v, h in db.execute("SELECT * FROM parts ORDER BY k,a"):
                 if len(v) != 1536 or hashlib.sha256(v).hexdigest() != h:
                     raise ValueError("vector checksum")
+                if k not in docs or not 0 <= a < b <= len(docs[k].text):
+                    raise ValueError("invalid offsets")
                 ps.append(Passage(k, a, b, docs[k].text[a:b]))
                 vs.append(np.frombuffer(v, dtype="<f4"))
                 costs.append(c)
+                if json.loads(e) != list(signals(ps[-1])):
+                    raise ValueError("stale edges")
                 edges.append(json.loads(e))
         return Snapshot(
             version,
