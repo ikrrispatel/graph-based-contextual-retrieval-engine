@@ -1,6 +1,6 @@
 # Independent review and resolution
 
-Two independent, read-only AI reviews plus a separate blinded annotation pass, 2026-12-26. Human implementation and results approval is outstanding. The reviewers did not independently reproduce the complete performance experiment.
+Two independent, read-only AI reviews plus a separate blinded annotation pass, 2026-12-26. The owner subsequently reviewed the implementation and results and [approved publication](../.projectforge/review.json). The reviewers did not independently reproduce the complete performance experiment.
 
 | Scope and evidence | Resolution and verification |
 |---|---|

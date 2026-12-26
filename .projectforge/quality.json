@@ -1,5 +1,5 @@
 {
-  "stage": "portfolio",
+  "stage": "publication",
   "domain": "AI infrastructure and information retrieval",
   "complexity": "flagship",
   "evidence": {
@@ -126,6 +126,8 @@
   ],
   "critical_findings": [],
   "publication_approval": {
-    "status": "pending"
+    "status": "approved",
+    "record": ".projectforge/review.json",
+    "reviewed_commit": "21c0b3ddb84ff53fa9b9d08ac18dd8ef0ebef233"
   }
 }

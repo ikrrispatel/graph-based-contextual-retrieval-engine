@@ -1,0 +1,12 @@
+{
+  "project": "Passageway",
+  "reviewed_commit": "21c0b3ddb84ff53fa9b9d08ac18dd8ef0ebef233",
+  "reviewed_by": "ikrrispatel",
+  "review_date": "2026-12-26",
+  "decision": "approved",
+  "scope": "Owner reviewed implementation, benchmark methodology, measured results, independent findings and limitations. Approved public GitHub publication under MIT.",
+  "repository": "ikrrispatel/graph-based-contextual-retrieval-engine",
+  "release": "v0.1.0",
+  "conditions": "Preserve the reviewed implementation, benchmark scope, positive and negative results, and original history. Pass publication gates.",
+  "evidence": ["reports/study.md", "reports/results.md", "reports/review.md", "reports/profile.md", "references/data.md", "references/LICENSE_REVIEW.md"]
+}

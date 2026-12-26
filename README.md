@@ -1,6 +1,6 @@
 # Passageway
 
-A local evidence retriever that lets you ask a measurable question. When do links between passages help recover **all** the evidence a question needs?
+**When do links between passages help recover all the evidence a question needs?** Passageway is a local retrieval engine built to measure that tradeoff.
 
 Passageway combines BM25, exact MiniLM similarity and a bounded graph of shared mentions, document structure and explicit references. It returns source text, Unicode offsets, hashes, rank contributions and witness paths under an explicit WordPiece budget. It runs without a generator or API key.
 
@@ -9,7 +9,9 @@ Passageway combines BM25, exact MiniLM similarity and a bounded graph of shared 
 | Both HotpotQA titles in top 10, 200 questions | 74.5% | 66.0% | 77.5% | 87.0% | 90.5% |
 | SciFact recall@10, 250 claims | 74.80% | 79.88% | 83.93% | 83.03% | 84.83% |
 
-Graph diffusion improved complete Hotpot evidence retrieval and cost about 0.65 ms more per resident query at the median. On SciFact the estimated change was negative and uncertain. These are bounded local experiments. Read the [study](reports/study.md) and [full tables](reports/results.md) before applying the numbers.
+On 200 held-out questions from a pooled HotpotQA distractor subset, graph-aware fusion raised complete supporting-title recall@10 from **77.5% to 87.0%** (paired 95% interval for the gain of 5.0 to 14.5 percentage points). Ordinary recall@10 was 93.50%. It gives partial credit when only one of the two required titles appears. Weighted paths reached 90.5% complete recall. Graph diffusion added about 0.65 ms per resident query at the median.
+
+On 250 held-out SciFact claims, recall@10 fell from 83.93% to 83.03% with graph diffusion. The interval included zero. These are bounded local experiments. Read the [study](reports/study.md) and [full tables](reports/results.md) before applying the numbers.
 
 ## Local use
 
@@ -41,4 +43,6 @@ Methods include lex, dense, hybrid, weighted, graph, lexgraph, densegraph, combi
 - [Threat model](docs/threat-model.md), [independent review](reports/review.md) and [profiling](reports/profile.md)
 - [Interview guide](docs/interview.md) and [measured resume claims](reports/resume-evidence.md)
 
-Original implementation. No public reuse license has been granted for this candidate. The referenced software, datasets and pretrained model retain their own terms.
+## License and release
+
+[Passageway v0.1.0](reports/release.md) is available under the [MIT License](LICENSE). The original Python implementation uses NumPy, SQLite and ONNX Runtime with a pretrained MiniLM encoder. The external model, datasets and dependencies retain their own [terms](references/LICENSE_REVIEW.md). Their assets are excluded from the repository.

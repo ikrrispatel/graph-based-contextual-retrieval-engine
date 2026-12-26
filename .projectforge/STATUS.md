@@ -148,3 +148,6 @@ M22 on main, local candidate for human review only. 52 passed with python -m pyt
 - M22 -> validated; evidence=python3 ../../scripts/validate_quality_manifest.py . --stage portfolio && python -m pytest -q && ruff check . && ruff format --check . passed; commit=pending
 - M22 -> committed; evidence=none; commit=2eafea7fa78031b86767778fca1cf0ce8306c924
 - M22 -> verified; evidence=python3 ../../scripts/validate_quality_manifest.py . --stage portfolio && python -m pytest -q && ruff check . && ruff format --check . passed and staged diff checked; commit=2eafea7fa78031b86767778fca1cf0ce8306c924
+
+## v0.1.0 release preparation • 2026-12-26
+Owner approved the implementation and results at 21c0b3ddb84ff53fa9b9d08ac18dd8ef0ebef233 for MIT publication. M22 and all 138 events remain sealed. Verified pinned asset digests, numerical report replay, license boundaries, original history and linked identity. Publication-stage validation is required on the release commit, followed by main and tag CI. See reports/release.md.

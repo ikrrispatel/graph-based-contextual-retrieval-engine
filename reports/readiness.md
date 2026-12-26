@@ -1,5 +1,7 @@
-# Candidate review record
+# Release readiness
 
-Prepared locally for human review, unpublished. To verify, run the project checks in docs/reproduce.md and inspect reports/study.md, results.md, review.md and the license review. Validate stored evidence against both aggregate reruns. Scope is a local CLI for a trusted operator. No hosting, protected profile edits, release tag, hosted CI, claims about real customers or approval record.
+The owner approved [the reviewed implementation and measured results](../.projectforge/review.json) for public MIT distribution. All 23 applicable milestones have committed evidence and six ordered transitions each. The release record adds the license, approval and supporting documentation. Source, tests, workflow, data acquisition, lock and experiment artifacts remain unchanged from the reviewed revision.
 
-The local workflow uses pinned actions and a read-only token. Offline tests run without downloads, real data and model checks run with pinned assets. Full measured benchmarks remain manual because time and memory depend on hardware. A human must review the implementation and actual results before a publication decision. Re-run security, portfolio and publication checks for the exact reviewed tree, then verify remote CI before release. Any change to material results requires renewed review.
+Local checks cover frozen inputs, metric replay, failure recovery, citation integrity, pinned artifacts and dependency audits. The GitHub workflow runs offline contracts and checks the model and corpora on pushes. The complete performance study requires a separate local run. See [reproduction instructions](../docs/reproduce.md), [limitations](study.md) and [review findings](review.md).
+
+The release assumes one trusted operator and local storage. Links can reflect incidental shared names. The engine returns evidence for inspection. It does not establish factual relationships or generate answers.
