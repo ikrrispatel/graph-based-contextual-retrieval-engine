@@ -26,3 +26,8 @@ Project 015 selected, candidate → in_progress following validated selector, no
 - M01 -> in_progress; evidence=none; commit=pending
 - M01 -> implemented; evidence=none; commit=pending
 - M01 -> validated; evidence=test "$(grep -c github.com references/REFERENCE_ANALYSIS.md)" = 15 passed; commit=pending
+- M01 -> committed; evidence=none; commit=a2cc4b2d34c44971b0dad69d8533f7cafe169f1a
+- M01 -> verified; evidence=test "$(grep -c github.com references/REFERENCE_ANALYSIS.md)" = 15 passed and staged diff checked; commit=a2cc4b2d34c44971b0dad69d8533f7cafe169f1a
+- M08 -> in_progress; evidence=none; commit=pending
+- M08 -> implemented; evidence=none; commit=pending
+- M08 -> validated; evidence=uv lock --check --offline && shasum -a 256 -c references/SHA256SUMS && ! grep -qi pillow uv.lock passed; commit=pending

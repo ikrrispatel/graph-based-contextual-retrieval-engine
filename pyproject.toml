@@ -1,0 +1,13 @@
+[project]
+name = "passageway"
+version = "0.1.0"
+requires-python = ">=3.13,<3.14"
+dependencies = ["numpy","onnxruntime","tokenizers"]
+
+[dependency-groups]
+dev = ["pytest","pytest-cov","networkx","scipy","pyarrow","ruff","mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+[tool.mypy]
+ignore_missing_imports = true

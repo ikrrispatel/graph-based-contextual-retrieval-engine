@@ -7,8 +7,8 @@ project's actual scope; do not create work to fill a contribution target.
 
 | ID | Milestone | Applicable | Dependencies | Applicability rationale | Validation command/evidence | Commit | Status | Commit rationale |
 |---|---|---|---|---|---|---|---|---|
-| M01 | Design and source audit | yes |  | 15 pinned references, upstream rights and a frozen comparison | test "$(grep -c github.com references/REFERENCE_ANALYSIS.md)" = 15 passed |  | validated |  |
-| M08 | Text runtime preflight | yes | M01 | audited lock, CPU and tokenizer probe, model digest | audited lock, CPU and tokenizer probe, model digest |  | planned |  |
+| M01 | Design and source audit | yes |  | 15 pinned references, upstream rights and a frozen comparison | test "$(grep -c github.com references/REFERENCE_ANALYSIS.md)" = 15 passed and staged diff checked | `a2cc4b2d34c44971b0dad69d8533f7cafe169f1a` | verified |  |
+| M08 | Text runtime preflight | yes | M01 | audited lock, CPU and tokenizer probe, model digest | uv lock --check --offline && shasum -a 256 -c references/SHA256SUMS && ! grep -qi pillow uv.lock passed |  | validated |  |
 | M02 | Benchmark sources | yes | M08 | hash and validate splits, qrels and support spans | hash and validate splits, qrels and support spans |  | planned |  |
 | M03 | Documents and windows | yes | M02 | reject unsafe inputs, preserve offsets and overlapping coverage | reject unsafe inputs, preserve offsets and overlapping coverage |  | planned |  |
 | M04 | Term postings | yes | M03 | hand-scored BM25 and update parity | hand-scored BM25 and update parity |  | planned |  |
