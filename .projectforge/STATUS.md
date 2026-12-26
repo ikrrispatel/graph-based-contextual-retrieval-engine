@@ -138,3 +138,11 @@ M15 complete. M26 corrected transactional read and deletion regressions. M16 sta
 - M19 -> in_progress; evidence=none; commit=pending
 - M19 -> implemented; evidence=none; commit=pending
 - M19 -> validated; evidence=python -m pytest -q tests/test_study.py && python -m passageway --help >/dev/null && test -s reports/resume-evidence.md passed; commit=pending
+- M19 -> committed; evidence=none; commit=80490bc5289cfb8e1ef3e809749a92c10cc4f5ed
+- M19 -> verified; evidence=python -m pytest -q tests/test_study.py && python -m passageway --help >/dev/null && test -s reports/resume-evidence.md passed and staged diff checked; commit=80490bc5289cfb8e1ef3e809749a92c10cc4f5ed
+- M22 -> in_progress; evidence=none; commit=pending
+
+## Review handoff
+M22 on main, local candidate for human review only. 52 passed with python -m pytest -q --cov=passageway --cov-branch, 87.94% combined. Ruff, mypy --check-untyped-defs passageway, uv audit --locked, exported pip-audit, Gitleaks, three Semgrep rules, Trivy and AgentShield passed in local scope. Graphify AST refreshed, 283 nodes. See reports/results.md, review.md, profile.md and study.md for trials, read-only review fixes and limits. No external runtime credentials or service needed. Run project_quality_gate.sh at portfolio and publication on sealed HEAD. Next action requires review of source and actual results. No hosted CI or remote publication yet.
+- M22 -> implemented; evidence=none; commit=pending
+- M22 -> validated; evidence=python3 ../../scripts/validate_quality_manifest.py . --stage portfolio && python -m pytest -q && ruff check . && ruff format --check . passed; commit=pending

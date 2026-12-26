@@ -1,9 +1,131 @@
 {
-  "stage": "mvp",
-  "domain": "classify-before-implementation",
-  "complexity": "focused",
-  "acceptance_criteria": [],
-  "evidence": {},
+  "stage": "portfolio",
+  "domain": "AI infrastructure and information retrieval",
+  "complexity": "flagship",
+  "evidence": {
+    "reference_analysis": {
+      "status": "pass",
+      "evidence": [
+        "references/REFERENCE_ANALYSIS.md"
+      ],
+      "summary": "15 pinned source units and improvement matrix"
+    },
+    "license_review": {
+      "status": "pass",
+      "evidence": [
+        "references/LICENSE_REVIEW.md"
+      ],
+      "summary": "No code, model or data redistribution"
+    },
+    "dependencies": {
+      "status": "pass",
+      "evidence": [
+        "references/preflight.md"
+      ],
+      "summary": "CPU preflight and audited uv lock without Pillow"
+    },
+    "tests": {
+      "status": "pass",
+      "evidence": [
+        "reports/review.md"
+      ],
+      "summary": "52 tests including failure replay and real model runs"
+    },
+    "security": {
+      "status": "pass",
+      "evidence": [
+        "docs/threat-model.md"
+      ],
+      "summary": "Local controls, read-only scans and two dependency audits"
+    },
+    "benchmarks": {
+      "status": "pass",
+      "evidence": [
+        "reports/results.md"
+      ],
+      "summary": "Matched methods, repeated rankings, paired intervals and token limits"
+    },
+    "review": {
+      "status": "pass",
+      "evidence": [
+        "reports/review.md"
+      ],
+      "summary": "Independent review findings remediated and tested"
+    },
+    "documentation": {
+      "status": "pass",
+      "evidence": [
+        "README.md"
+      ],
+      "summary": "CLI, architecture, research and reproduction"
+    },
+    "ci": {
+      "status": "pass",
+      "evidence": [
+        ".github/workflows/check.yml"
+      ],
+      "summary": "Least privilege pinned workflow, local contract replay only"
+    },
+    "domain_validation": {
+      "status": "pass",
+      "evidence": [
+        "reports/study.md"
+      ],
+      "summary": "450 held queries across pooled HotpotQA and SciFact"
+    }
+  },
+  "acceptance_criteria": [
+    {
+      "id": "tests",
+      "description": "52 tests including failure replay and real model runs",
+      "status": "pass",
+      "evidence": [
+        "reports/review.md"
+      ]
+    },
+    {
+      "id": "security",
+      "description": "Local controls, read-only scans and two dependency audits",
+      "status": "pass",
+      "evidence": [
+        "docs/threat-model.md"
+      ]
+    },
+    {
+      "id": "benchmarks",
+      "description": "Matched methods, repeated rankings, paired intervals and token limits",
+      "status": "pass",
+      "evidence": [
+        "reports/results.md"
+      ]
+    },
+    {
+      "id": "domain_validation",
+      "description": "450 held queries across pooled HotpotQA and SciFact",
+      "status": "pass",
+      "evidence": [
+        "reports/study.md"
+      ]
+    },
+    {
+      "id": "review",
+      "description": "Independent review findings remediated and tested",
+      "status": "pass",
+      "evidence": [
+        "reports/review.md"
+      ]
+    },
+    {
+      "id": "license_review",
+      "description": "No code, model or data redistribution",
+      "status": "pass",
+      "evidence": [
+        "references/LICENSE_REVIEW.md"
+      ]
+    }
+  ],
   "critical_findings": [],
-  "publication_approval": {"status": "pending"}
+  "publication_approval": {
+    "status": "pending"
+  }
 }
