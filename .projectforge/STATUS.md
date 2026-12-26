@@ -76,3 +76,8 @@ Project 015 selected, candidate → in_progress following validated selector, no
 - M23 -> in_progress; evidence=none; commit=pending
 - M23 -> implemented; evidence=none; commit=pending
 - M23 -> validated; evidence=python -m pytest -q tests/test_search.py passed; commit=pending
+- M23 -> committed; evidence=none; commit=a7ca5a1447f29accef09aa39edec6e59951c3ea9
+- M23 -> verified; evidence=python -m pytest -q tests/test_search.py passed and staged diff checked; commit=a7ca5a1447f29accef09aa39edec6e59951c3ea9
+- M24 -> in_progress; evidence=none; commit=pending
+- M24 -> implemented; evidence=none; commit=pending
+- M24 -> validated; evidence=python -m pytest -q tests/test_context.py passed; commit=pending

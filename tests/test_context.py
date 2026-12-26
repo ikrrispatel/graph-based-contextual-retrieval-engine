@@ -1,0 +1,23 @@
+import pytest
+from passageway.store import Store, Document
+from passageway.search import rank
+from passageway.context import choose, package
+from tests.test_store import Fake
+
+
+def test_pack(tmp_path):
+    with Store(tmp_path / "d") as s:
+        s.update(
+            [Document("a", "cat dog"), Document("b", "cat dog"), Document("c", "cat")],
+            Fake(),
+        )
+        x = s.load()
+        r = rank(x, "cat", "lex")
+        assert len(choose(x, r, 8)) == 2
+        assert len(choose(x, r, 8, "raw")) == 3
+        assert not choose(x, r, 0)
+        report = package(x, r, Fake(), 3)
+        assert report["tokens"] == 3 and report["evidence"][0]["source"] == "c"
+        x.docs["c"] = Document("c", "dog")
+        with pytest.raises(ValueError):
+            package(x, r, Fake(), 3)
