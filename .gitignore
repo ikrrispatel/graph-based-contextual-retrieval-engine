@@ -1,0 +1,17 @@
+.venv/
+.cache/
+data/
+*.onnx
+*.parquet
+*.zip
+*.sqlite*
+*.db*
+*.npy
+.env*
+__pycache__/
+.coverage*
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+graphify-out/
+.DS_Store

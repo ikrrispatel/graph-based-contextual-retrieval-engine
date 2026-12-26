@@ -1,7 +1,28 @@
-# Project status
+# Local development
+Project 015 selected, candidate → in_progress following validated selector, no local or hosted collision and clean initialization. Next in ledger order. Human release review pending. Graphify not initialized at intake. Serena initialized for TypeScript only. Applied vendored Superpowers test-first and verification workflows and ECC Python tests and verification loop. No global plugins.
 
-- Phase: initialized
-- Current objective: define requirements and acceptance criteria
-- Last validation: repository initialization
-- Open blockers: none recorded
-- Next action: run the ProjectForge project prompt
+## Milestone checkpoints
+- M01 -> planned; evidence=none; commit=pending
+- M08 -> planned; evidence=none; commit=pending
+- M02 -> planned; evidence=none; commit=pending
+- M03 -> planned; evidence=none; commit=pending
+- M04 -> planned; evidence=none; commit=pending
+- M05 -> planned; evidence=none; commit=pending
+- M09 -> planned; evidence=none; commit=pending
+- M13 -> planned; evidence=none; commit=pending
+- M06 -> planned; evidence=none; commit=pending
+- M14 -> planned; evidence=none; commit=pending
+- M23 -> planned; evidence=none; commit=pending
+- M24 -> planned; evidence=none; commit=pending
+- M12 -> planned; evidence=none; commit=pending
+- M11 -> planned; evidence=none; commit=pending
+- M15 -> planned; evidence=none; commit=pending
+- M16 -> planned; evidence=none; commit=pending
+- M10 -> planned; evidence=none; commit=pending
+- M20 -> planned; evidence=none; commit=pending
+- M21 -> planned; evidence=none; commit=pending
+- M19 -> planned; evidence=none; commit=pending
+- M22 -> planned; evidence=none; commit=pending
+- M01 -> in_progress; evidence=none; commit=pending
+- M01 -> implemented; evidence=none; commit=pending
+- M01 -> validated; evidence=test "$(grep -c github.com references/REFERENCE_ANALYSIS.md)" = 15 passed; commit=pending

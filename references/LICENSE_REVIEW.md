@@ -1,0 +1,6 @@
+# Provenance
+See the pinned comparison for source attribution. Design study only. No copied code, datasets, models or upstream test material in this distribution. Retain original license, copyright and applicable NOTICE files if redistributing packages. No public source license granted on the owner's behalf.
+
+[HotpotQA](https://hotpotqa.github.io/) Yang et al., CC BY-SA 4.0, requires attribution and share alike for adaptations. [SciFact](https://github.com/allenai/scifact/blob/master/LICENSE.md) Wadden et al., upstream claims and labels CC BY 4.0, S2ORC abstracts ODC-By 1.0. Older cards mention NC terms. Use only for noncommercial local evaluation and redistribute no records. BEIR software rights do not cover embedded papers. [MuSiQue](https://github.com/StonyBrookNLP/musique) offers compositional chains and [2Wiki](https://github.com/Alab-NII/2wikimultihop) explicit paths but additional mixed-origin data rights. [NFCorpus](https://www.cl.uni-heidelberg.de/statnlpgroup/nfcorpus/) adds medical relevance grades without the same support annotations. No rights assumed for these alternatives.
+
+[MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) Apache 2.0 pretrained weights and tokenizer fetched separately, no training or model redistribution. No remote execution, pickle or private uploads.

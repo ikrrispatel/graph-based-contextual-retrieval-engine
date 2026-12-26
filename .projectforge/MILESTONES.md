@@ -7,28 +7,30 @@ project's actual scope; do not create work to fill a contribution target.
 
 | ID | Milestone | Applicable | Dependencies | Applicability rationale | Validation command/evidence | Commit | Status | Commit rationale |
 |---|---|---|---|---|---|---|---|---|
-| M01 | Architecture and specification | yes | | | | | planned | |
-| M02 | Core data structures | no | M01 | | | | not_applicable | |
-| M03 | Domain models and invariants | no | M01 | | | | not_applicable | |
-| M04 | Algorithms and analytical methods | no | M02,M03 | | | | not_applicable | |
-| M05 | Core implementation | yes | M01 | | | | planned | |
-| M06 | Persistence and migrations | no | M01 | | | | not_applicable | |
-| M07 | API contracts and schemas | no | M01 | | | | not_applicable | |
-| M08 | External integrations | no | M01 | | | | not_applicable | |
-| M09 | Error handling and observability | yes | M05 | | | | planned | |
-| M10 | Security controls and threat remediation | yes | M05 | | | | planned | |
-| M11 | Unit testing | yes | M05 | | | | planned | |
-| M12 | Integration testing | no | M05 | | | | not_applicable | |
-| M13 | Property-based testing | no | M05 | | | | not_applicable | |
-| M14 | Failure recovery and idempotency | no | M05 | | | | not_applicable | |
-| M15 | Performance optimization | no | M05 | | | | not_applicable | |
-| M16 | Reproducible benchmarking | no | M05 | | | | not_applicable | |
-| M17 | Frontend functionality | no | M05 | | | | not_applicable | |
-| M18 | Accessibility and browser validation | no | M17 | | | | not_applicable | |
-| M19 | Documentation and architecture guide | yes | M01,M05 | | | | planned | |
-| M20 | CI/CD and release automation | yes | M05,M10,M11 | | | | planned | |
-| M21 | Independent review remediation | yes | M05,M10,M11,M20 | | | | planned | |
-| M22 | Release preparation and publication evidence | yes | M21 | | | | planned | |
+| M01 | Design and source audit | yes |  | 15 pinned references, upstream rights and a frozen comparison | test "$(grep -c github.com references/REFERENCE_ANALYSIS.md)" = 15 passed |  | validated |  |
+| M08 | Text runtime preflight | yes | M01 | audited lock, CPU and tokenizer probe, model digest | audited lock, CPU and tokenizer probe, model digest |  | planned |  |
+| M02 | Benchmark sources | yes | M08 | hash and validate splits, qrels and support spans | hash and validate splits, qrels and support spans |  | planned |  |
+| M03 | Documents and windows | yes | M02 | reject unsafe inputs, preserve offsets and overlapping coverage | reject unsafe inputs, preserve offsets and overlapping coverage |  | planned |  |
+| M04 | Term postings | yes | M03 | hand-scored BM25 and update parity | hand-scored BM25 and update parity |  | planned |  |
+| M05 | Dense encoding | yes | M04 | actual model, cosine and reference output | actual model, cosine and reference output |  | planned |  |
+| M09 | Entity graph | yes | M05 | alias and typed edges with provenance checks | alias and typed edges with provenance checks |  | planned |  |
+| M13 | Traversal and diffusion | yes | M09 | NetworkX parity, cycles, dangling nodes and bounds | NetworkX parity, cycles, dangling nodes and bounds |  | planned |  |
+| M06 | Transactional storage | yes | M13 | SQLite restart, insertion, replacement and deletion | SQLite restart, insertion, replacement and deletion |  | planned |  |
+| M14 | Snapshot recovery | yes | M06 | rollback, consistency and concurrent reader tests | rollback, consistency and concurrent reader tests |  | planned |  |
+| M23 | Hybrid search | yes | M14 | rank fusion, iterative baselines and bridge evidence | rank fusion, iterative baselines and bridge evidence |  | planned |  |
+| M24 | Context and attribution | yes | M23 | token cap, MMR, offset and duplicate checks | token cap, MMR, offset and duplicate checks |  | planned |  |
+| M12 | CLI integration | yes | M24 | file import to ranked evidence and mutation | file import to ranked evidence and mutation |  | planned |  |
+| M11 | Evaluation contracts | yes | M12 | metric fixtures, paired bootstrap, label isolation | metric fixtures, paired bootstrap, label isolation |  | planned |  |
+| M15 | Profiling and capacity | yes | M11 | cold and resident timing, throughput, resource and mutation observations | cold and resident timing, throughput, resource and mutation observations |  | planned |  |
+| M16 | Matched experiments | yes | M15 | real benchmark, context, ablations and independent labels | real benchmark, context, ablations and independent labels |  | planned |  |
+| M10 | Threat controls | yes | M16 | malicious inputs, scanning and dependency review | malicious inputs, scanning and dependency review |  | planned |  |
+| M20 | Continuous integration | yes | M10 | least privilege workflow and frozen replay | least privilege workflow and frozen replay |  | planned |  |
+| M21 | Independent review | yes | M20 | report findings and run regression suite after fixes | report findings and run regression suite after fixes |  | planned |  |
+| M19 | Research and operator guide | yes | M21 | reproduce tables, limitations, interview and resume | reproduce tables, limitations, interview and resume |  | planned |  |
+| M22 | Release preparation | yes | M19 | manifest and local validation, human decision pending | manifest and local validation, human decision pending |  | planned |  |
+| M07 | Network API | no | | Local command line only | | | not_applicable | |
+| M17 | Frontend | no | | Local command line only | | | not_applicable | |
+| M18 | Browser validation | no | | Local command line only | | | not_applicable | |
 
 ## Commit contract
 

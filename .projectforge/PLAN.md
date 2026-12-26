@@ -1,3 +1,7 @@
-# Project plan
+# Passageway • Project 015
 
-Record the approved plan, worktree ownership, integration order, milestone dependencies, checkpoint commands, and quality-gate commands here. Link each applicable milestone to its validation evidence.
+Flagship AI infrastructure and information retrieval. Authorized rank 39 candidate selected after vault and repository checks on Dec 26. One owner on main, serial ledger order. Independent read-only review before delivery. No concurrent source changes. Use milestone_checkpoint.py for every transition, pytest for contracts and project_quality_gate.sh --stage portfolio before handing off. Human review is mandatory before release.
+
+Siftline already demonstrates BM25 and code postings. Bursar uses document workflows. Search and ML infrastructure roles need evidence of whether cross-document associations recover missing passages and preserve support under a tokenizer limit. Build sparse passage/entity adjacency, independently ranked exact vectors and transactional storage. No generation, web service, framework integration or training. Claim only measured effects.
+
+Freeze before data scoring. Pool first 250 HotpotQA distractor development examples across questions, no per-query candidate lists. Use SciFact BEIR corpus and test queries as secondary. First 50 queries of each for development, remainder held out. Never pass judgments, order within questions, answers or question IDs into indexing or retrieval. Rank source documents by best passage with top 40 per channel, assess first 20. Primary complete support@10 (Hotpot titles), recall@10 (SciFact), paired question bootstrap 95% vs RRF hybrid. Also report full annotated sentence containment for Hotpot. Keep default weights uniform RRF 60, two passage hops, no test tuning. Record 512–4096 WordPiece budgets, latency, failures, and perturbations. No claims about full Wikipedia, generation or evidence entailment.
