@@ -2,15 +2,46 @@
 
 import re
 from collections import defaultdict
+
 import numpy as np
+
 from .documents import Passage, terms
 
 NAME = re.compile(
     r"(?<!\w)(?:[A-Z]\.){2,}|(?<!\w)[A-Z][\w'-]*(?:[ \t]+[A-Z][\w'-]*){0,3}"
 )
-STOP = set(
-    "A An The Where What Which Who Whose When How In It He She They Its This Both Are Was Is Did Do Of On For To And As During".split()
-)
+STOP = {
+    "A",
+    "An",
+    "The",
+    "Where",
+    "What",
+    "Which",
+    "Who",
+    "Whose",
+    "When",
+    "How",
+    "In",
+    "It",
+    "He",
+    "She",
+    "They",
+    "Its",
+    "This",
+    "Both",
+    "Are",
+    "Was",
+    "Is",
+    "Did",
+    "Do",
+    "Of",
+    "On",
+    "For",
+    "To",
+    "And",
+    "As",
+    "During",
+}
 
 
 def mentions(text: str, normalize=True) -> set[str]:
@@ -81,15 +112,17 @@ class Graph:
                     edges += 1
                     deg[len(groups) + i] += 1
                     deg[len(groups) + j] += 1
-        return dict(
-            documents=len(self.documents),
-            passages=n,
-            entities=len(self.entities),
-            nodes=len(deg),
-            edges=edges,
-            components=len({root(i) for i in range(n)}),
-            isolated=deg.count(0),
-            without_mentions=sum(not a for a in self.names),
-            merged_mentions=sum(map(len, self.names)) - len(self.entities),
-            degree_p50_p95_max=np.percentile(deg, [50, 95, 100]).tolist() if n else [],
-        )
+        return {
+            "documents": len(self.documents),
+            "passages": n,
+            "entities": len(self.entities),
+            "nodes": len(deg),
+            "edges": edges,
+            "components": len({root(i) for i in range(n)}),
+            "isolated": deg.count(0),
+            "without_mentions": sum(not a for a in self.names),
+            "merged_mentions": sum(map(len, self.names)) - len(self.entities),
+            "degree_p50_p95_max": np.percentile(deg, [50, 95, 100]).tolist()
+            if n
+            else [],
+        }

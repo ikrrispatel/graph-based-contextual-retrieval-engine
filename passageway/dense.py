@@ -1,4 +1,5 @@
 import numpy as np
+
 from .corpus import verified
 
 
@@ -40,11 +41,11 @@ class Encoder:
             mask = np.asarray([e.attention_mask for e in batch], dtype=np.int64)
             states = self.session.run(
                 None,
-                dict(
-                    input_ids=ids,
-                    attention_mask=mask,
-                    token_type_ids=np.zeros_like(ids),
-                ),
+                {
+                    "input_ids": ids,
+                    "attention_mask": mask,
+                    "token_type_ids": np.zeros_like(ids),
+                },
             )[0]
             pooled = (states * mask[:, :, None].astype(np.float32)).sum(axis=1)
             out[ix] = pooled / np.linalg.norm(pooled, axis=1, keepdims=True)

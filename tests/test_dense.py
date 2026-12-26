@@ -1,5 +1,8 @@
-import numpy as np, pytest
 from pathlib import Path
+
+import numpy as np
+import pytest
+
 from passageway.dense import Encoder, nearest
 
 

@@ -1,4 +1,7 @@
-import pytest, json
+import json
+
+import pytest
+
 from passageway.cli import run
 from tests.test_store import Fake
 

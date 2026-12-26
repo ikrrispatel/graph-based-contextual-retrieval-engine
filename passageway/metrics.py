@@ -1,6 +1,7 @@
 """Pure scoring functions. No retrieval imports and no answer generation."""
 
 from math import log2
+
 import numpy as np
 
 

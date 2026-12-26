@@ -1,11 +1,15 @@
 """One writer per transaction. Readers materialize independent immutable-by-convention views."""
 
-import sqlite3, json, hashlib
+import hashlib
+import json
+import sqlite3
 from contextlib import AbstractContextManager
+
 import numpy as np
-from .documents import Document, windows, Passage
-from .lexical import BM25
+
+from .documents import Document, Passage, windows
 from .graph import Graph, signals
+from .lexical import BM25
 from .walk import project
 
 

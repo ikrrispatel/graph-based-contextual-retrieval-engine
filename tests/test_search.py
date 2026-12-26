@@ -1,6 +1,7 @@
 import pytest
-from passageway.search import rank, fuse
-from passageway.store import Store, Document
+
+from passageway.search import fuse, rank
+from passageway.store import Document, Store
 from tests.test_store import Fake
 
 

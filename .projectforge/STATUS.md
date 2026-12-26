@@ -123,3 +123,8 @@ M15 complete. M26 corrected transactional read and deletion regressions. M16 sta
 - M10 -> in_progress; evidence=none; commit=pending
 - M10 -> implemented; evidence=none; commit=pending
 - M10 -> validated; evidence=python -m pytest -q tests/test_security.py tests/test_integrity.py && gitleaks git --redact --no-banner passed; commit=pending
+- M10 -> committed; evidence=none; commit=afe97e2c3536d31a2918358ff00e4f9d1b7ffe79
+- M10 -> verified; evidence=python -m pytest -q tests/test_security.py tests/test_integrity.py && gitleaks git --redact --no-banner passed and staged diff checked; commit=afe97e2c3536d31a2918358ff00e4f9d1b7ffe79
+- M20 -> in_progress; evidence=none; commit=pending
+- M20 -> implemented; evidence=none; commit=pending
+- M20 -> validated; evidence=uv sync --locked --offline --no-build && ruff format --check . && ruff check . && mypy --check-untyped-defs passageway && python -m pytest -q passed; commit=pending

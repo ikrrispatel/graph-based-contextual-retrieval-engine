@@ -1,6 +1,7 @@
 from collections import Counter, defaultdict
-from math import log1p
 from heapq import nsmallest
+from math import log1p
+
 from .documents import terms
 
 

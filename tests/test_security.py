@@ -1,7 +1,8 @@
 import pytest
+
 from passageway.documents import Document, read
-from passageway.store import Store
 from passageway.search import rank
+from passageway.store import Store
 from tests.test_store import Fake
 
 

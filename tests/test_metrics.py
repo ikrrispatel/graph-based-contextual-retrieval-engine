@@ -1,7 +1,8 @@
 import pytest
-from passageway.metrics import metrics, interval, coverage
+
 from passageway.corpus import Query
 from passageway.documents import Passage
+from passageway.metrics import coverage, interval, metrics
 
 
 def test_rank():

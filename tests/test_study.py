@@ -1,12 +1,14 @@
 import json
 from pathlib import Path
+
 import pytest
-from passageway.study import compare, average
+
+from passageway.corpus import Query
+from passageway.report import render
 from passageway.search import MODES
 from passageway.store import Document, Store
-from passageway.corpus import Query
+from passageway.study import average, compare
 from tests.test_store import Fake
-from passageway.report import render
 
 
 def test_fixture(tmp_path):
@@ -59,6 +61,7 @@ def test_render(capsys):
 
 def test_parallel_packages(tmp_path):
     from concurrent.futures import ThreadPoolExecutor
+
     from passageway.context import package
     from passageway.search import rank
 

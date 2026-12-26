@@ -1,5 +1,5 @@
-from passageway.graph import Graph, mentions
 from passageway.documents import Passage
+from passageway.graph import Graph, mentions
 
 
 def test_mentions():

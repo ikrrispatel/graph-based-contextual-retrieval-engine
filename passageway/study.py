@@ -1,21 +1,25 @@
 """Reproduce the registered retrieval comparisons. Emit aggregate scores only."""
 
-import argparse, hashlib, json
-from time import perf_counter as clock
-from pathlib import Path
+import argparse
+import hashlib
+import json
 from collections import defaultdict
-from tempfile import TemporaryDirectory
 from itertools import combinations
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from time import perf_counter as clock
+
 import numpy as np
+
+from .context import choose
 from .corpus import load
 from .dense import Encoder
-from .store import Store, Document
-from .search import MODES, rank, unique
-from .context import choose
-from .walk import project
 from .graph import Graph
-from .metrics import metrics, interval, coverage
 from .integrity import check
+from .metrics import coverage, interval, metrics
+from .search import MODES, rank, unique
+from .store import Document, Store
+from .walk import project
 
 
 def average(rows):
@@ -52,7 +56,7 @@ def context_row(x, r, q, budget, policy):
         **row,
         "tokens": cost,
         "ms": elapsed,
-        "duplicate_rate": 1 - len(set(p.text for p in ps)) / max(len(ps), 1)
+        "duplicate_rate": 1 - len({p.text for p in ps}) / max(len(ps), 1)
         if ps
         else 0.0,
         "redundancy": float(pairs.mean()) if pairs.size else 0.0,
@@ -89,9 +93,11 @@ def compare(x, rows, enc, primary, contexts=True):
             "ms": np.percentile(timings[mode], [50, 95, 99]).tolist(),
             "qps": 1000 / np.mean(timings[mode]),
         }
-    return dict(
-        n=len(rows), modes=result, contexts={k: average(v) for k, v in packs.items()}
-    )
+    return {
+        "n": len(rows),
+        "modes": result,
+        "contexts": {k: average(v) for k, v in packs.items()},
+    }
 
 
 def ablate(x, rows, enc, docs):
@@ -110,7 +116,7 @@ def ablate(x, rows, enc, docs):
         trial("depth" + str(d), x, depth=d)
     trial("k20", x, k=20)
     trial("k80", x, k=80)
-    variants: list[tuple[str,dict]] = [
+    variants: list[tuple[str, dict]] = [
         ("uniform", {"weighted": False}),
         ("noise50", {"noise": 0.5}),
         ("drop50", {"drop": 0.5}),
@@ -151,19 +157,19 @@ def labels(x):
         pairs += len(list(combinations(names, 2)))
         gt_pairs += len(list(combinations(want, 2)))
         found += len(list(combinations(names & want, 2)))
-    return dict(
-        n=len(labels),
-        tp=tp,
-        predicted=pred,
-        gold=gold,
-        precision=tp / pred,
-        recall=tp / gold,
-        selected_pair_hits=recovered,
-        selected_pairs=total,
-        co_mention_precision=found / pairs,
-        co_mention_recall=found / gt_pairs,
-        co_mention_counts=[found, pairs, gt_pairs],
-    )
+    return {
+        "n": len(labels),
+        "tp": tp,
+        "predicted": pred,
+        "gold": gold,
+        "precision": tp / pred,
+        "recall": tp / gold,
+        "selected_pair_hits": recovered,
+        "selected_pairs": total,
+        "co_mention_precision": found / pairs,
+        "co_mention_recall": found / gt_pairs,
+        "co_mention_counts": [found, pairs, gt_pairs],
+    }
 
 
 def run(name):
@@ -177,12 +183,12 @@ def run(name):
     dev, test = rows[:50], rows[50:]
     if {q.key for q in dev} & {q.key for q in test}:
         raise ValueError("split leakage")
-    report = dict(
-        primary=primary,
-        judgments=sum(len(q.gold) for q in rows),
-        spans=sum(len(q.spans) for q in rows),
-        stats=x.graph.stats(),
-    )
+    report = {
+        "primary": primary,
+        "judgments": sum(len(q.gold) for q in rows),
+        "spans": sum(len(q.spans) for q in rows),
+        "stats": x.graph.stats(),
+    }
     report["development"] = compare(x, dev, enc, primary, False)
     report["held"] = compare(x, test, enc, primary)
     report["repeat"] = compare(x, list(reversed(test)), enc, primary, False)

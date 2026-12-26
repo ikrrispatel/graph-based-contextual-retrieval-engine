@@ -1,5 +1,6 @@
 import pytest
-from passageway.documents import Document, windows, terms, read
+
+from passageway.documents import Document, read, terms, windows
 
 
 def test_windows():

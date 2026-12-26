@@ -1,12 +1,14 @@
-import argparse, json
+import argparse
+import json
 from pathlib import Path
 from time import perf_counter
-from .store import Store
+
+from .context import package
+from .dense import Encoder
 from .documents import read
 from .integrity import check
-from .dense import Encoder
-from .context import package
-from .search import rank, MODES
+from .search import MODES, rank
+from .store import Store
 
 
 def run(argv=None, factory=Encoder):
@@ -32,15 +34,15 @@ def run(argv=None, factory=Encoder):
         if opts.action == "put":
             if len(opts.names) > 256:
                 raise ValueError("batch too large")
-            response = dict(
-                version=db.update(
+            response = {
+                "version": db.update(
                     [read(opts.directory, n) for n in opts.names], factory()
                 )
-            )
+            }
         elif opts.action == "delete":
-            response = dict(version=db.update([], None, opts.names))
+            response = {"version": db.update([], None, opts.names)}
         elif opts.action == "check":
-            response = dict(version=check(db, factory()).version, ok=True)
+            response = {"version": check(db, factory()).version, "ok": True}
         elif opts.action == "graph":
             x = db.load()
             response = x.graph.stats()

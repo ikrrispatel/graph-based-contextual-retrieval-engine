@@ -1,6 +1,8 @@
-import numpy as np
 from math import log2
 from random import Random
+
+import numpy as np
+
 from .graph import Graph
 
 Adj = dict[int, dict[int, tuple[str, float]]]

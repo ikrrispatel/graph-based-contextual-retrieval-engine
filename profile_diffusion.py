@@ -1,8 +1,9 @@
-from passageway.walk import pagerank, expand
-from passageway.store import Store
-from passageway.corpus import load
-from time import perf_counter as clock
 import json
+from time import perf_counter as clock
+
+from passageway.corpus import load
+from passageway.store import Store
+from passageway.walk import expand, pagerank
 
 with Store("data/hotpot-measured.sqlite") as s:
     x = s.load()

@@ -1,6 +1,10 @@
 """Public study inputs only. Judgments never enter engine objects."""
 
-import json, zipfile, csv, hashlib, io
+import csv
+import hashlib
+import io
+import json
+import zipfile
 from pathlib import Path
 from typing import NamedTuple
 

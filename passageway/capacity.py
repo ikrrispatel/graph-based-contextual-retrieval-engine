@@ -1,16 +1,20 @@
 """Measure successful fresh builds only. Run each corpus in a fresh process."""
 
+import json
+import resource
+import sys
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
-from time import perf_counter as clock
 from pathlib import Path
-import json, resource, sys, tempfile
-from .store import Store, Document
-from .dense import Encoder
-from .search import rank
-from .graph import Graph
-from .walk import project
-from .corpus import load
+from time import perf_counter as clock
+
 from .context import package
+from .corpus import load
+from .dense import Encoder
+from .graph import Graph
+from .search import rank
+from .store import Document, Store
+from .walk import project
 
 
 def measure(name):
@@ -65,23 +69,23 @@ def measure(name):
         delta = clock() - t
         db.load()
         refresh = clock() - t
-    return dict(
-        stats=x.graph.stats(),
-        encoder_seconds=init,
-        build_seconds=build,
-        docs_s=len(docs) / build,
-        passages_s=len(x.ps) / build,
-        graph_passages_s=len(x.ps) / graph,
-        storage_bytes=size,
-        cold_ms=1000 * cold,
-        qps=throughput,
-        rebuild100_ms=rebuild * 1000,
-        replace_ms=delta * 1000,
-        replace_refresh_ms=refresh * 1000,
-        peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    return {
+        "stats": x.graph.stats(),
+        "encoder_seconds": init,
+        "build_seconds": build,
+        "docs_s": len(docs) / build,
+        "passages_s": len(x.ps) / build,
+        "graph_passages_s": len(x.ps) / graph,
+        "storage_bytes": size,
+        "cold_ms": 1000 * cold,
+        "qps": throughput,
+        "rebuild100_ms": rebuild * 1000,
+        "replace_ms": delta * 1000,
+        "replace_refresh_ms": refresh * 1000,
+        "peak_rss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
         * (1 if sys.platform == "darwin" else 1024),
-        over_limit=sum(c > 254 for c in x.costs),
-    )
+        "over_limit": sum(c > 254 for c in x.costs),
+    }
 
 
 if __name__ == "__main__":

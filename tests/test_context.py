@@ -1,7 +1,8 @@
 import pytest
-from passageway.store import Store, Document
-from passageway.search import rank
+
 from passageway.context import choose, package
+from passageway.search import rank
+from passageway.store import Document, Store
 from tests.test_store import Fake
 
 

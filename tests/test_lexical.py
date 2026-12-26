@@ -1,4 +1,8 @@
-import math, sqlite3, pytest
+import math
+import sqlite3
+
+import pytest
+
 from passageway.lexical import BM25
 
 

@@ -1,8 +1,10 @@
 from itertools import chain
+
 import numpy as np
-from .store import Store, Snapshot
+
 from .documents import windows
-from .graph import signals, Graph
+from .graph import Graph, signals
+from .store import Snapshot, Store
 
 
 def check(store: Store, encoder) -> Snapshot:

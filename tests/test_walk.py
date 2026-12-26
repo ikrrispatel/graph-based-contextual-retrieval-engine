@@ -1,7 +1,9 @@
-import pytest, networkx as nx
-from passageway.walk import pagerank, expand, project
+import networkx as nx
+import pytest
+
 from passageway.documents import Passage
 from passageway.graph import Graph
+from passageway.walk import expand, pagerank, project
 
 
 def test_diffusion():

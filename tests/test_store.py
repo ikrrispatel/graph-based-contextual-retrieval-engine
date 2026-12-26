@@ -1,5 +1,6 @@
 import numpy as np
-from passageway.store import Store, Document
+
+from passageway.store import Document, Store
 
 
 class Fake:

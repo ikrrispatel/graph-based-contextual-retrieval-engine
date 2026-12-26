@@ -1,4 +1,5 @@
 import sqlite3
+
 from .cli import run
 
 try:

@@ -1,6 +1,9 @@
-import pytest, concurrent.futures
-from passageway.store import Store, Document
+import concurrent.futures
+
+import pytest
+
 from passageway.integrity import check
+from passageway.store import Document, Store
 from tests.test_store import Fake
 
 

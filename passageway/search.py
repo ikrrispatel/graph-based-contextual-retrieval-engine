@@ -1,6 +1,8 @@
-from typing import NamedTuple
 from collections import defaultdict
+from typing import NamedTuple
+
 import numpy as np
+
 from .dense import nearest
 from .graph import mentions
 from .lexical import top

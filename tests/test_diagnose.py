@@ -1,7 +1,8 @@
 import json
 from pathlib import Path
+
 from passageway.diagnose import audit
-from passageway.store import Store, Document
+from passageway.store import Document, Store
 from tests.test_store import Fake
 
 

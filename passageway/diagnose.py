@@ -1,14 +1,18 @@
 """Exploratory subgroup, stress and independently labeled edge checks."""
 
+import hashlib
+import io
+import json
 from itertools import combinations
-import io, hashlib, json
 from pathlib import Path
+
 import pyarrow.parquet as pq
+
 from .corpus import load, verified
 from .dense import Encoder
-from .store import Store
 from .search import rank
-from .study import evaluate, average
+from .store import Store
+from .study import average, evaluate
 
 
 def audit(x):
@@ -32,17 +36,17 @@ def audit(x):
     positive = {(0, 17), (12, 13)}
     borderline = {(1, 14), (10, 11)}
     scored = predicted - borderline
-    return dict(
-        predicted=sorted(predicted),
-        surface=sorted(surface),
-        verified_witness=sorted(named),
-        positive=sorted(positive),
-        ambiguous=sorted(borderline),
-        tp=len(scored & positive),
-        fp=len(scored - positive),
-        fn=len(positive - scored),
-        tn=190 - len(borderline) - len(scored | positive),
-    )
+    return {
+        "predicted": sorted(predicted),
+        "surface": sorted(surface),
+        "verified_witness": sorted(named),
+        "positive": sorted(positive),
+        "ambiguous": sorted(borderline),
+        "tp": len(scored & positive),
+        "fp": len(scored - positive),
+        "fn": len(positive - scored),
+        "tn": 190 - len(borderline) - len(scored | positive),
+    }
 
 
 def diagnose():

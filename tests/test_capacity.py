@@ -1,8 +1,9 @@
-from passageway.capacity import measure
+import pytest
+
 from passageway import capacity
+from passageway.capacity import measure
 from passageway.corpus import Query
 from tests.test_store import Fake
-import pytest
 
 
 def test_capacity(tmp_path, monkeypatch):
