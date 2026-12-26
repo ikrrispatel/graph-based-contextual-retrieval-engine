@@ -1,0 +1,39 @@
+import pytest, networkx as nx
+from passageway.walk import pagerank, expand, project
+from passageway.documents import Passage
+from passageway.graph import Graph
+
+
+def test_diffusion():
+    a = {0: {1: 1.0, 2: 2.0}, 1: {0: 2.0}, 2: {}, 3: {3: 1.0}}
+    g = nx.DiGraph()
+    for i, adj in a.items():
+        for j, w in adj.items():
+            g.add_edge(i, j, weight=w)
+    r = pagerank(a, {0: 1})
+    assert r == pytest.approx(
+        nx.pagerank(g, personalization={0: 1}, tol=1e-11, max_iter=300), abs=1e-8
+    )
+    assert r[3] == 0 and sum(r.values()) == pytest.approx(1)
+    assert pagerank({}, {}) == {}
+    with pytest.raises(RuntimeError):
+        pagerank(a, {0: 1}, steps=1)
+
+
+def test_bounds():
+    graph = Graph(
+        [
+            Passage(str(i), 0, 1, t)
+            for i, t in enumerate(["Paris", "Paris and Rome", "Rome", "Else"])
+        ]
+    )
+    adj = project(graph)
+    a, paths = expand(adj, {0: 1}, 2)
+    assert set(a) == {0, 1, 2} and paths[2] == [(0, "paris", 1), (1, "rome", 2)]
+    assert 2 not in expand(adj, {0: 1}, 1)[0]
+    assert not any(project(graph, degree=1).values())
+    assert set(a) == set(
+        nx.single_source_shortest_path_length(
+            nx.DiGraph({k: list(v) for k, v in adj.items()}), 0, cutoff=2
+        )
+    )
