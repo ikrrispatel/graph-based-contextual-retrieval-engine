@@ -77,3 +77,14 @@ def test_parallel_packages(tmp_path):
     expected = list(map(query, range(30)))
     with ThreadPoolExecutor(4) as pool:
         assert list(pool.map(query, range(30))) == expected
+
+
+def test_all_ablations_on_fixture(tmp_path):
+    from passageway.study import ablate
+
+    docs = {"a": "Paris", "b": "Rome"}
+    rows = [Query("id", "Paris", {"a"}, [])]
+    with Store(tmp_path / "test") as db:
+        db.update([Document(k, v) for k, v in docs.items()], Fake())
+        result = ablate(db.load(), rows, Fake(), docs)
+    assert len(result) == 13 and all(row["recall10"] == 1 for row in result.values())

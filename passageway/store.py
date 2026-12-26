@@ -26,9 +26,19 @@ class Snapshot:
 
 class Store(AbstractContextManager):
     def __init__(self, path, size=120, overlap=16):
+        if not 0 <= overlap < size <= 512:
+            raise ValueError("window bounds")
         db = sqlite3.connect(path, timeout=15)
         self.db = db
         self.size, self.overlap = size, overlap
+        try:
+            self._initialize(db, size, overlap)
+        except BaseException:
+            db.close()
+            raise
+
+    @staticmethod
+    def _initialize(db, size, overlap):
         db.executescript("""
   PRAGMA foreign_keys=ON;
   PRAGMA trusted_schema=OFF;

@@ -70,3 +70,13 @@ def test_bad_parts(tmp_path, query):
             s.db.execute(query)
         with pytest.raises(ValueError):
             s.load()
+
+
+def test_incompatible_snapshot(tmp_path):
+    p = tmp_path / "format"
+    with Store(p) as db:
+        db.update([Document("x", "Paris")], Fake())
+    with pytest.raises(ValueError):
+        Store(p, 64, 0)
+    with pytest.raises(ValueError):
+        Store(p, 3, 3)

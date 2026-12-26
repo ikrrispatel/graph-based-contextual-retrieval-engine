@@ -128,3 +128,8 @@ M15 complete. M26 corrected transactional read and deletion regressions. M16 sta
 - M20 -> in_progress; evidence=none; commit=pending
 - M20 -> implemented; evidence=none; commit=pending
 - M20 -> validated; evidence=uv sync --locked --offline --no-build && ruff format --check . && ruff check . && mypy --check-untyped-defs passageway && python -m pytest -q passed; commit=pending
+- M20 -> committed; evidence=none; commit=6d3451ebfd000ff26aa3da351cf7254dfce8b4e7
+- M20 -> verified; evidence=uv sync --locked --offline --no-build && ruff format --check . && ruff check . && mypy --check-untyped-defs passageway && python -m pytest -q passed and staged diff checked; commit=6d3451ebfd000ff26aa3da351cf7254dfce8b4e7
+- M21 -> in_progress; evidence=none; commit=pending
+- M21 -> implemented; evidence=none; commit=pending
+- M21 -> validated; evidence=python -m pytest -q --cov=passageway --cov-branch && ruff check . && mypy --check-untyped-defs passageway passed; commit=pending

@@ -21,6 +21,7 @@ def test_score():
     } == pytest.approx(
         dict(con.execute("select rowid,-bm25(docs) from docs where docs match 'x'"))
     )
+    con.close()
     b.put(0, "y")
     assert list(b.rank("x")) == [1]
     b.drop(1)
