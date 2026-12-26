@@ -111,3 +111,8 @@ M11 evaluation fixtures passed on main. M25 resolved snapshot and relation ambig
 - M26 -> verified; evidence=python -m pytest -q tests/test_integrity.py tests/test_store.py passed and staged diff checked; commit=10ce46e69e8ef59541b8c33cf4a0c561516599c7
 - M15 -> implemented; evidence=none; commit=pending
 - M15 -> validated; evidence=python -m pytest -q tests/test_walk.py tests/test_capacity.py tests/test_profile.py passed; commit=pending
+- M15 -> committed; evidence=none; commit=90bc66a2423723b2280ed37764b7429c58db7b15
+- M15 -> verified; evidence=python -m pytest -q tests/test_walk.py tests/test_capacity.py tests/test_profile.py passed and staged diff checked; commit=90bc66a2423723b2280ed37764b7429c58db7b15
+- M16 -> in_progress; evidence=none; commit=pending
+
+M15 complete. M26 corrected transactional read and deletion regressions. M16 starts now, using separate real benchmark trials with the frozen settings. Clean stable checkpoint before held-out scoring, following a rejected earlier sync due to concurrent HEAD advancement.
