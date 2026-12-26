@@ -53,8 +53,10 @@ class Store(AbstractContextManager):
 
     def update(self, docs: list[Document], encoder, delete=()):
         if isinstance(delete, (str, bytes)):
-            raise ValueError("expect collection")
+            raise TypeError("expect collection")
         delete = tuple(delete)
+        if len(docs) > 10000 or sum(len(d.text) for d in docs) > 16_000_000:
+            raise ValueError("batch exceeds limits")
         keys = {d.key for d in docs}
         if len(keys) != len(docs) or keys.intersection(delete):
             raise ValueError("ambiguous update")
@@ -79,6 +81,15 @@ class Store(AbstractContextManager):
                 pending.extend(windows(d, self.size, self.overlap))
                 if len(pending) > 50000:
                     raise ValueError("too many passages")
+            if (
+                db.execute("SELECT count(*) FROM parts").fetchone()[0] + len(pending)
+                > 50000
+                or db.execute("SELECT coalesce(sum(length(t)),0) FROM docs").fetchone()[
+                    0
+                ]
+                > 32_000_000
+            ):
+                raise ValueError("index exceeds limits")
             for i in range(0, len(pending), 512):
                 group = pending[i : i + 512]
                 vecs = encoder.embed([p.text for p in group])

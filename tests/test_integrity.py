@@ -53,7 +53,7 @@ def test_delete_iterator(tmp_path):
         s.update([Document("x", "Paris")], Fake())
         s.update([], None, iter(["x"]))
         assert not s.load().ps
-        with pytest.raises(ValueError):
+        with pytest.raises(TypeError):
             s.update([], None, "x")
 
 

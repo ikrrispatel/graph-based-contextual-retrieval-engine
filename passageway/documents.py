@@ -1,3 +1,4 @@
+import os, stat
 import hashlib, json, re, unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -30,6 +31,7 @@ class Document:
             or len(json.dumps(self.meta)) > 8192
         ):
             raise ValueError("metadata")
+        json.dumps(self.meta, ensure_ascii=False).encode()
 
     @property
     def digest(self):
@@ -83,7 +85,10 @@ def read(root: Path, name: str) -> Document:
         or not p.is_file()
     ):
         raise ValueError("expected regular file under input directory")
-    with p.open("rb") as f:
+    fd = os.open(p, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    with os.fdopen(fd, "rb") as f:
+        if not stat.S_ISREG(os.fstat(f.fileno()).st_mode):
+            raise ValueError("regular file required")
         raw = f.read(800001)
     if len(raw) > 800000:
         raise ValueError("file too large")

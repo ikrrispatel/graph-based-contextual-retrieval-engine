@@ -1,0 +1,24 @@
+rules:
+  - id: executable-document
+    languages: [python]
+    severity: ERROR
+    message: Do not interpret content as code or deserialize Python objects
+    pattern-either:
+      - pattern: eval(...)
+      - pattern: exec(...)
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+      - pattern: os.system(...)
+      - pattern: subprocess.$F(..., shell=True, ...)
+  - id: dynamic-sql
+    languages: [python]
+    severity: ERROR
+    message: Use bound SQLite parameters
+    pattern-either:
+      - pattern: $C.execute(f"...", ...)
+      - pattern: $C.execute($A + $B, ...)
+  - id: remote-model-code
+    languages: [python]
+    severity: ERROR
+    message: Require local non-executable artifacts
+    pattern: $M(..., trust_remote_code=True, ...)
