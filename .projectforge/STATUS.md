@@ -31,3 +31,8 @@ Project 015 selected, candidate → in_progress following validated selector, no
 - M08 -> in_progress; evidence=none; commit=pending
 - M08 -> implemented; evidence=none; commit=pending
 - M08 -> validated; evidence=uv lock --check --offline && shasum -a 256 -c references/SHA256SUMS && ! grep -qi pillow uv.lock passed; commit=pending
+- M08 -> committed; evidence=none; commit=3605fbf4d896edf04cd2928c17eee48433bac58b
+- M08 -> verified; evidence=uv lock --check --offline && shasum -a 256 -c references/SHA256SUMS && ! grep -qi pillow uv.lock passed and staged diff checked; commit=3605fbf4d896edf04cd2928c17eee48433bac58b
+- M02 -> in_progress; evidence=none; commit=pending
+- M02 -> implemented; evidence=none; commit=pending
+- M02 -> validated; evidence=python -m pytest -q tests/test_corpus.py passed; commit=pending
